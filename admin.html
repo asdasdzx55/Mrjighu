@@ -1,0 +1,147 @@
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - المنيو الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="loginPanel" class="container">
+        <div class="admin-login">
+            <h2>تسجيل الدخول للوحة التحكم</h2>
+            <form id="loginForm">
+                <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور">
+                <button type="submit">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="container" style="display: none;">
+        <header>
+            <div class="header-content">
+                <div class="logo-container" id="logoContainer">
+                    <!-- Logo will be inserted here via JavaScript -->
+                </div>
+                <h1 id="storeName">مطعمي</h1>
+            </div>
+            <div class="header-buttons">
+                <button id="editLogoBtn" class="edit-btn">
+                    <i class="fas fa-image"></i> تغيير الشعار
+                </button>
+                <button id="editNameBtn" class="edit-btn">
+                    <i class="fas fa-edit"></i> تغيير الاسم
+                </button>
+                <a href="index.html" class="edit-btn">
+                    <i class="fas fa-home"></i> الرئيسية
+                </a>
+            </div>
+        </header>
+
+        <div class="admin-panel">
+            <h2>لوحة التحكم</h2>
+            <form id="addItemForm">
+                <input type="text" id="itemName" placeholder="اسم المنتج" required>
+                <input type="number" id="itemPrice" placeholder="السعر" required>
+                <select id="itemCategory" required>
+                    <option value="">اختر الفئة</option>
+                    <option value="مشروبات">مشروبات</option>
+                    <option value="مأكولات">مأكولات</option>
+                    <option value="حلويات">حلويات</option>
+                    <option value="مقبلات">مقبلات</option>
+                </select>
+                <textarea id="itemDescription" placeholder="وصف المنتج"></textarea>
+                <div class="image-upload">
+                    <label for="itemImage">
+                        <i class="fas fa-upload"></i> اختر صورة
+                    </label>
+                    <input type="file" id="itemImage" accept="image/*">
+                </div>
+                <button type="submit" id="submitBtn">إضافة منتج</button>
+            </form>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <main class="menu-items" id="menuItems">
+            <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+        </main>
+    </div>
+
+    <div id="editNameModal" class="modal">
+        <div class="modal-content">
+            <h2>تغيير اسم المتجر</h2>
+            <input type="text" id="newStoreName" placeholder="أدخل الاسم الجديد">
+            <button id="saveNameBtn">حفظ</button>
+            <button id="cancelNameBtn">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="editItemModal" class="modal">
+        <div class="modal-content">
+            <h2>تعديل المنتج</h2>
+            <form id="editItemForm">
+                <input type="hidden" id="editItemId">
+                <input type="text" id="editItemName" placeholder="اسم المنتج" required>
+                <input type="number" id="editItemPrice" placeholder="السعر" required>
+                <select id="editItemCategory" required>
+                    <option value="">اختر الفئة</option>
+                    <option value="مشروبات">مشروبات</option>
+                    <option value="مأكولات">مأكولات</option>
+                    <option value="حلويات">حلويات</option>
+                    <option value="مقبلات">مقبلات</option>
+                </select>
+                <textarea id="editItemDescription" placeholder="وصف المنتج"></textarea>
+                <div class="image-upload">
+                    <label for="editItemImage">
+                        <i class="fas fa-upload"></i> تغيير الصورة
+                    </label>
+                    <input type="file" id="editItemImage" accept="image/*">
+                </div>
+                <button type="submit">حفظ التغييرات</button>
+                <button type="button" id="cancelEditBtn">إلغاء</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="editLogoModal" class="modal">
+        <div class="modal-content">
+            <h2>تغيير شعار المتجر</h2>
+            <div class="image-upload">
+                <label for="newLogo">
+                    <i class="fas fa-upload"></i> اختر صورة الشعار
+                </label>
+                <input type="file" id="newLogo" accept="image/*">
+            </div>
+            <button id="saveLogoBtn">حفظ</button>
+            <button id="cancelLogoBtn">إلغاء</button>
+        </div>
+    </div>
+
+    <div id="socialLinksModal" class="modal">
+        <div class="modal-content">
+            <h2>إدارة روابط التواصل الاجتماعي</h2>
+            <form id="addSocialForm">
+                <select id="socialType" required>
+                    <option value="">اختر المنصة</option>
+                    <option value="facebook">فيسبوك</option>
+                    <option value="twitter">تويتر</option>
+                    <option value="instagram">انستغرام</option>
+                    <option value="whatsapp">واتساب</option>
+                    <option value="linkedin">لينكد إن</option>
+                    <option value="youtube">يوتيوب</option>
+                </select>
+                <input type="url" id="socialUrl" placeholder="رابط الصفحة" required>
+                <button type="submit">إضافة</button>
+            </form>
+            <div id="currentSocialLinks"></div>
+            <button id="closeSocialModal">إغلاق</button>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

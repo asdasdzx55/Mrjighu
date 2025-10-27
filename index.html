@@ -1,0 +1,56 @@
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنيو الإلكتروني</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-container" id="logoContainer">
+                    <!-- Logo will be inserted here via JavaScript -->
+                </div>
+                <h1 id="storeName">مطعمي</h1>
+            </div>
+            <a href="admin.html" class="edit-btn">
+                <i class="fas fa-cog"></i> لوحة التحكم
+            </a>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div class="filter-section">
+            <select id="categoryFilter">
+                <option value="">جميع الفئات</option>
+                <option value="مشروبات">مشروبات</option>
+                <option value="مأكولات">مأكولات</option>
+                <option value="حلويات">حلويات</option>
+                <option value="مقبلات">مقبلات</option>
+            </select>
+        </div>
+
+        <main class="menu-items" id="menuItems">
+            <!-- سيتم إضافة العناصر هنا ديناميكياً -->
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="social-links" id="socialLinks">
+                    <!-- سيتم إضافة روابط التواصل الاجتماعي هنا -->
+                </div>
+                <div class="footer-text">
+                    تم تصنيع الموقع من قبل شركة المجد للتقنية
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="menu.js"></script>
+</body>
+</html>
